@@ -1,0 +1,81 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://structures/station.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_Station"]
+size = Vector2(100, 100)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_Radar"]
+radius = 1200.0
+
+[node name="Station" type="StaticBody2D"]
+collision_layer = 3
+collision_mask = 1
+input_pickable = true
+script = ExtResource("1_script")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Body" type="Polygon2D" parent="Visual"]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-30, -50, 30, -50, 50, -30, 50, 30, 30, 50, -30, 50, -50, 30, -50, -30)
+
+[node name="InnerDetail" type="Polygon2D" parent="Visual/Body"]
+color = Color(0.2, 0.2, 0.2, 1)
+polygon = PackedVector2Array(-20, -35, 20, -35, 35, -20, 35, 20, 20, 35, -20, 35, -35, 20, -35, -20)
+
+[node name="RotatingRing" type="Node2D" parent="Visual"]
+
+[node name="RingShape" type="Polygon2D" parent="Visual/RotatingRing"]
+color = Color(0.6, 0.6, 0.6, 1)
+polygon = PackedVector2Array(-60, -10, -60, 10, -80, 20, -80, -20)
+
+[node name="RingShape2" type="Polygon2D" parent="Visual/RotatingRing"]
+rotation = 1.5708
+color = Color(0.6, 0.6, 0.6, 1)
+polygon = PackedVector2Array(-60, -10, -60, 10, -80, 20, -80, -20)
+
+[node name="RingShape3" type="Polygon2D" parent="Visual/RotatingRing"]
+rotation = 3.14159
+color = Color(0.6, 0.6, 0.6, 1)
+polygon = PackedVector2Array(-60, -10, -60, 10, -80, 20, -80, -20)
+
+[node name="RingShape4" type="Polygon2D" parent="Visual/RotatingRing"]
+rotation = 4.71239
+color = Color(0.6, 0.6, 0.6, 1)
+polygon = PackedVector2Array(-60, -10, -60, 10, -80, 20, -80, -20)
+
+[node name="RingConnectors" type="Line2D" parent="Visual/RotatingRing"]
+points = PackedVector2Array(0, -70, 70, 0, 0, 70, -70, 0, 0, -70)
+width = 4.0
+default_color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="CenterDome" type="Polygon2D" parent="Visual"]
+color = Color(0.8, 0.9, 1, 0.8)
+polygon = PackedVector2Array(-15, -15, 15, -15, 15, 15, -15, 15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_Station")
+
+[node name="RadarArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RadarArea"]
+shape = SubResource("CircleShape2D_Radar")
+
+[node name="RadarVisual" type="Line2D" parent="."]
+visible = false
+width = 2.0
+default_color = Color(0, 1, 0.5, 0.3)
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(0, 90)
+
+[node name="SpawnTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

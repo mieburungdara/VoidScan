@@ -1,0 +1,11 @@
+# Godot-specific ignores
+.godot/
+*.uid
+
+# Export templates
+*.cache
+*.import/
+export_presets.godot
+
+# Logging
+*.log

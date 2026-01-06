@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://units/fighter.gd" id="1_script"]
+
+[sub_resource type="Curve" id="Curve_thruster"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_Sensor"]
+radius = 250.0
+
+[node name="Fighter" type="CharacterBody2D" groups=["ships"]]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="ThrusterParticles" type="CPUParticles2D" parent="."]
+position = Vector2(-12, 0)
+amount = 24
+lifetime = 0.4
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 3.0
+direction = Vector2(-1, 0)
+spread = 20.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 80.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("Curve_thruster")
+color = Color(1, 0.6, 0.2, 1)
+
+[node name="VisualContainer" type="Node2D" parent="."]
+
+[node name="Wings" type="Polygon2D" parent="VisualContainer"]
+color = Color(0.25, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-10, -4, -16, -14, 6, -4, 6, 4, -16, 14, -10, 4)
+
+[node name="Polygon2D" type="Polygon2D" parent="VisualContainer"]
+polygon = PackedVector2Array(-14, -7, 0, -7, 20, 0, 0, 7, -14, 7)
+
+[node name="EngineDetail" type="Polygon2D" parent="VisualContainer/Polygon2D"]
+color = Color(0.15, 0.15, 0.15, 1)
+polygon = PackedVector2Array(-14, -5, -10, -5, -10, 5, -14, 5)
+
+[node name="Cockpit" type="Polygon2D" parent="VisualContainer/Polygon2D"]
+color = Color(0.8, 0.95, 1, 0.9)
+polygon = PackedVector2Array(-4, -3, 6, -2, 6, 2, -4, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1")
+
+[node name="SensorArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SensorArea"]
+shape = SubResource("CircleShape2D_Sensor")
